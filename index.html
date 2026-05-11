@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Research Project 2</title>
+    <style>
+      /* Mobile warning styles */
+      #mobile-warning {
+        display: none;
+      }
+
+      @media only screen and (max-width: 768px) {
+        #mobile-warning {
+          display: flex !important;
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          width: 100vw;
+          height: 100vh;
+          background-color: white;
+          color: black;
+          justify-content: center;
+          align-items: center;
+          text-align: center;
+          z-index: 9999;
+          padding: 2px;
+        }
+
+        #mobile-warning h2 {
+          font-size: 48px;
+          margin-bottom: 20px;
+        }
+
+        #mobile-warning p {
+          font-size: 24px;
+          margin: 10px 0;
+        }
+
+        #mobile-warning small {
+          font-size: 16px;
+          opacity: 0.8;
+          display: block;
+          margin-top: 20px;
+        }
+
+        /* Hide all other content on mobile */
+        body > *:not(#mobile-warning) {
+          display: none !important;
+        }
+      }
+
+     .graph-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        gap: 20px;
+        width: 100%;
+      }
+      .graph-item {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 20px;
+      }
+      iframe {
+        border: 1px solid #123869;
+        width: 100%;
+        height: 500px;
+        min-height: 500px;
+        overflow: hidden;
+      }
+      .title-description-container {
+        border: 1px solid #123869;
+        padding: 10px;
+
+        margin-bottom: 10px; /* Adds space between title/description and the iframe */
+      }
+      .title {
+        font-weight: bold;
+        margin-bottom: 5px;
+        font-size: 1.2em;
+      }
+      .description {
+        text-align: left;
+        font-weight: italic;
+      }
+      .descriptionn {
+        text-align: left;
+        font-weight: italic;
+      }
+      .titleheader{
+        color: white;
+        background-color: #123869;
+        padding: 10px;
+        margin: 30px;
+      }
+      .logo-container {
+        border: 1px solid #123869;
+        padding: 10px;
+        margin: 0px 0px 10px 0px;
+        display: flex;
+        justify-content: center;
+      }
+      .logo-container img{
+        width: 600px;
+        height: auto;
+      }
+      .titleheader{
+        color: white;
+        background-color: #123869;
+        /* border-radius: 10px; */
+        padding: 10px;
+        margin: 30px;
+      }
+      .two-graphs-containers{
+        display: flex;
+        gap: 10px;
+      }
+      .graph{
+        width: 100%;
+      }
+      .one-graphs-containers iframe{
+        height: 650px;
+      }
+      .one-graphs-container iframe{
+        height: 500px;
+      }
+      
+    </style>
+  </head>
+  <body>
+    <div id="mobile-warning">
+      <div>
+        <h2>⚠️</h2>
+        <p>Currently unavailable on mobile devices</p>
+        <small>Please access this content using a desktop browser</small>        
+      </div>
+    </div>
+    <div>
+      <div style="display: flex; align-items: center; justify-content: center;">
+
+        <div>
+          <!-- <img src="./labslogo.png" alt="none" style="width: auto; height: 120px;"> -->
+          <img href='https://postimages.org/' target='_blank'><img   style="width: auto; height: 120px;" src='https://i.postimg.cc/kMvXPPrP/labslogo.png'  alt='labslogo'/></img>
+        </div>
+        <div style="font-size: 50px; font-weight: 900; color: #0013d5;">
+          Lampros DAO
+        </div>
+      </div>
+    </div>
+    <div style="text-align: center; font-size: 35px; color: #123869; font-weight: 800; margin: 1px 0px 15px 0px;">Research Project - 2: Effects of Growth Incentives on Non-Incentivized Protocol in STIP & BSTIP
+    </div>
+
+    <div class="graph-container">
+      <div style="display: flex; gap: 10px;" >
+        <div class="graph-item">
+            <div class="logo-container">
+
+              <img src="https://lever-client-logos.s3.us-west-2.amazonaws.com/210beb51-f611-4715-be40-5d1342c81b5d-1684191918451.png"/>
+            </div>
+            <div class="title-description-container">
+            
+              <h2 class="title">STIP & STIP Backfund Program</h2>
+              <p class="description">
+                <i>This study explores the broader impact of Arbitrum's Short-Term Incentive Programs (STIP) on the DeFi ecosystem, focusing on protocols that still need to receive direct incentives. The STIP was rolled out in two phases: Round 1 (November 2023 - February 2024) and the STIP Backfund (December 2024 - March 2024), both designed to drive growth by providing financial and promotional support to selected protocols.
+                </i></p>
+                
+              <h2 class="title">Abbreviations</h2>
+              <p class="descriptionn">
+                <i>
+                 <li>
+                   <b>DAU:</b> Daily Active Users
+                 </li>
+                 <li>
+                  <b> MAU:</b> Monthly Active Users
+                 </li>
+                 <li>
+
+                  <b> TVL:</b> Total Value Locked
+                  </li>
+                 <li>
+
+                <b>   URR:</b> User Retention Rate
+                 </li>
+                 <li>
+
+                 <b>  UMR: </b> User Migration Rate
+                 </li>
+                 <li>
+
+                <b>   TC:</b> Transaction Count
+                 </li>
+                </i>
+                </i></p>
+              </div>
+              <div class="title-description-container">
+                <p><i>Our analysis concentrated on four primary sectors: Decentralized Exchanges, Yield protocols, Bridge protocols, and Perpetual protocols. To assess the impact of the STIP, we categorized the protocols into two groups—those that received incentives (incentivized protocols) and those that did not (non-incentivized protocols). For a balanced comparison, We selected incentivized protocols with current TVLs comparable to those of the non-incentivized protocols and vice versa. This segmentation allows us to thoroughly examine and differentiate the effects of the STIP on incentivized protocols versus those that did not receive direct support.
+                </i></p>
+              </div>
+          </div>
+          <div class="graph-item">
+            <div class="title-description-container">
+              
+              <h2 class="title">Categorical Representation of STIP Protocols
+              </h2>
+              <p class="description">
+                <i>A pie chart is provided to illustrate the breakdown of protocols into these categories, highlighting the significance of each in the STIP process.The STIP program encompassed many protocols, including decentralized exchanges (DEXs), bridge platforms, perpetual contracts, yield aggregators, NFTs, and cross-chain solutions. 
+                </i></p>
+              </div>
+              <iframe
+              src="https://stip-protocols.netlify.app/"
+              title="Changes in ARB/User ratio over time "
+              ></iframe>
+            </div>
+            
+      </div>
+    <div class="titleheader" style="text-align: center; font-size: 25px; font-weight: 800; margin: 5px 0px 5px 0px; width: 100%;">Decentralized Exchange (DEX)</div>
+
+      <div class="graph">
+        <div class="graph-item">
+          <div class="title-description-container">
+            
+            <h2 class="title">Daily Active Users(DAU) comparison of Incentivized protocol & Non-Incentivized protocol
+
+            </h2>
+            <p class="description">
+              <i>
+                The bar chart illustrates the impact of the incentive program on Daily Active Users (DAU) across both incentivized protocols—Camelot, Ramses Exchange, and Trader Joe—and non-incentivized protocols such as Chronos, Curve Finance, and Wombat Exchange, using a 30-day moving average of DAU for a clearer representation of user engagement trends.
+              </i></p>
+            </div>
+            <div class="two-graphs-containers">
+
+              <iframe
+              src="https://stip-dex-dau-incentived-protocols.netlify.app/"
+              
+              
+              title="Changes in ARB/User ratio over time "
+              ></iframe>
+              <iframe
+              src="https://stip-dex-dau-non-incentive-protocol.netlify.app/"
+              title="Changes in ARB/User ratio over time "
+              ></iframe>
+            </div>
+          </div>
+      </div>
+      <div class="Single-graph-container" style="width: 100%;">
+        <div class="graph-item">
+          <div class="title-description-container">
+            
+            <h2 class="title">Total Value Locked comparison of Incentivized protocol & Non-Incentivized protocol
+
+            </h2>
+            <p class="description">
+              <i>
+                The line graph highlights the effect of the incentive program on the total value locked (TVL) in both incentivized protocols—Camelot, Ramses Exchange, and Trader Joe—and non-incentivized protocols such as Chronos, Curve Finance, and Wombat Exchange, using a 7-day moving average of TVL for clearer trend analysis.
+              </i></p>
+            </div>
+            <div class="one-graphs-containers">
+              
+              <iframe 
+              src="https://stip-dex-tvl-graph.netlify.app/"
+              title="Changes in ARB/User ratio over time "
+              ></iframe>
+            </div>
+          </div>
+      </div>
+      <div class="graph">
+        <div class="graph-item">
+          <div class="title-description-container">
+            
+            <h2 class="title">Monthly Active Users(MAU) comparison of Incentivized protocol & Non-Incentivized protocol
+
+            </h2>
+            <p class="description">
+              <i>
+                The bar chart illustrates the impact of the incentive program on Monthly Active Users (MAU) across both incentivized protocols—Camelot, Ramses Exchange, and Trader Joe—and non-incentivized protocols such as Chronos, Curve Finance, and Wombat Exchange, using a 30-day moving average of MAU for a more consistent view of user activity trends.
+              </i></p>
+            </div>
+            <div class="two-graphs-containers">
+
+              <iframe
+              src="https://stip-dex-mau-incentive-protocol.netlify.app/"
+              title="Changes in ARB/User ratio over time "
+              ></iframe>
+              <iframe
+              src="https://stip-dex-mau-non-incentive-protocol.netlify.app/"
+              title="Changes in ARB/User ratio over time "
+              ></iframe>
+            </div>
+          </div>
+      </div>
+      <div class="Single-graph-container" style="width: 100%;">
+        <div class="graph-item">
+          <div class="title-description-container">
+            
+            <h2 class="title">Protocol’s Fees
+              Comparison of Incentivized protocol & Non-Incentivized protocol              
+
+            </h2>
+            <p class="description">
+              <i>
+                The line graph showcases the influence of the incentive program on protocol fees for both incentivized protocols—Camelot, Ramses Exchange, and Trader Joe—and non-incentivized protocols like Chronos, Curve Finance, using a 7-day moving average of fees to provide a smoother view of the trends and changes over time.
+              </i></p>
+            </div>
+            <div class="one-graphs-containers">
+              
+              <iframe 
+              src="https://stip-dex-protocol-fees.netlify.app/"
+              title="Changes in ARB/User ratio over time "
+              ></iframe>
+            </div>
+          </div>
+      </div>
+      <div class="Single-graph-container" style="width: 100%;">
+        <div class="graph-items" >
+          <div class="title-description-container">
+            
+            <h2 class="title" >
+              User Migration Rate of
+              Non-incentivized protocol to Incentivized protocol
+              
+            </h2>
+            <p class="description">
+              <i>
+                This radial chart illustrates user migration rates from non-incentive protocols to recipient protocols during an incentive phase, highlighting how well Camelot, Ramses, and Trader Joe attracted users. It shows the percentage of users who originally engaged with non-incentive protocols (Curve Finance, Wombat Exchange, and Chronos) during the pre-incentive phase and then migrated to these recipient protocols once incentives were introduced.
+
+              </i></p>
+            </div>
+            <div class="one-graphs-container" >
+              
+              <iframe 
+              src="https://stip-user-migration-rate-dex.netlify.app/"
+              title="Changes in ARB/User ratio over time "
+              ></iframe>
+            </div>
+          </div>
+      </div>
+    <div class="titleheader" style="text-align: center; font-size: 25px; font-weight: 800; margin: 5px 0px 5px 0px; width: 100%;">Yield</div>
+    <div class="graph">
+      <div class="graph-item">
+        <div class="title-description-container">
+          
+          <h2 class="title">Transaction Count(TC) comparison of Incentivized protocol & Non-Incentivized protocol
+
+          </h2>
+          <p class="description">
+            <i>
+              The graphs compare the average transaction counts of incentivized protocols like Rodeo, StakeDAO and Umami Finance and non-incentivized protocols like Equilibria, Vaultka and Wombex Finance across three phases: Pre-Incentive, Active Incentive, and Post-Incentive.
+            </i></p>
+          </div>
+          <div class="two-graphs-containers">
+
+            <iframe
+            src="https://stip-yield-tc-r.netlify.app/"
+            title="Changes in ARB/User ratio over time "
+            ></iframe>
+            <iframe
+            src="https://stip-yield-tc-nr.netlify.app/"
+            title="Changes in ARB/User ratio over time "
+            ></iframe>
+          </div>
+        </div>
+    </div>
+    <div class="Single-graph-container" style="width: 100%;">
+      <div class="graph-item">
+        <div class="title-description-container">
+          
+          <h2 class="title">Total Value Locked comparison of Incentivized protocol & Non-Incentivized protocol
+
+          </h2>
+          <p class="description">
+            <i>
+              The line graph highlights the effect of the incentive program on the total value locked (TVL) in both incentivized protocols - Rodeo, StakeDAO and Umami Finance non-incentivized protocols such as  Equilibria, Vaultka and Wombex Finance, using a 7-day moving average of TVL for clearer trend analysis.
+            </i></p>
+          </div>
+          <div class="one-graphs-containers">
+            
+            <iframe 
+            src="https://stip-yield-tvl-data.netlify.app/"
+            title="Changes in ARB/User ratio over time "
+            ></iframe>
+          </div>
+        </div>
+    </div>
+    <div class="graph">
+      <div class="graph-item">
+        <div style="display: flex; gap: 10px; width: 100%;">
+
+          <div class="title-description-container" style="width: 50%;">
+            
+            <h2 class="title">User Retention Rate(URR)
+              Comparison of Incentivized protocol & Non-Incentivized protocol              
+            </h2>
+            <p class="description">
+              <i>
+                The radial graph presents a comparison of user retention rates between incentivized protocols like Rodeo, StakeDAO and Umami Finance and non-incentivized protocols such as Equilibria, Vaultka and Wombex Finance. 
+              </i></p>
+            </div>
+            <div class="title-description-container" style="width: 50%;">
+              
+              <h2 class="title">
+                User Migration Rate of 
+Non-incentivized protocol to Incentivized protocol
+
+              </h2>
+              <p class="description">
+                <i>
+                  This radial chart illustrates the movement of users across incentivized protocols—StakeDAO, Umami-Finance, and Rodeo. It specifically focuses on common users who made transactions in the "before incentive" phase on non-incentive protocols and completed their first transaction on an incentivized protocol during the "Active incentive" phase.
+                </i></p>
+              </div>
+            </div>
+          <div class="two-graphs-containers">
+
+            <iframe
+            src="https://stip-yield-urr.netlify.app/"
+            
+            title="Changes in ARB/User ratio over time "
+            ></iframe>
+            <iframe
+            src="https://stip-user-migration-rate-yield.netlify.app/"
+            title="Changes in ARB/User ratio over time "
+            ></iframe>
+          </div>
+        </div>
+    </div>
+    <div class="titleheader" style="text-align: center; font-size: 25px; font-weight: 800; margin: 5px 0px 5px 0px; width: 100%;">Perpetuals</div>
+    <div class="graph">
+      <div class="graph-item">
+        <div class="title-description-container">
+          
+          <h2 class="title">Daily Active Users(DAU) comparison of Incentivized protocol & Non-Incentivized protocol
+
+          </h2>
+          <p class="description">
+            <i>
+              The bar chart depicts the effect of the incentive program on Daily Active Users (DAU) for both incentivized protocols—GMX, MUX Protocol, and Vertex—and non-incentivized protocols like Apollox, HMX, and Vela Exchange. A 7-day moving average of DAU is applied to provide a more comprehensive view of user engagement patterns and trends.
+            </i></p>
+          </div>
+          <div class="two-graphs-containers">
+
+            <iframe
+            src="https://stip-perpetual-dau-incentive.netlify.app/"
+            
+            
+            title="Changes in ARB/User ratio over time "
+            ></iframe>
+            <iframe
+            src="https://stip-perpetuals-dau-non-incentive.netlify.app/"
+            title="Changes in ARB/User ratio over time "
+            ></iframe>
+          </div>
+        </div>
+    </div>
+    <div class="Single-graph-container" style="width: 100%;">
+      <div class="graph-item">
+        <div class="title-description-container">
+          
+          <h2 class="title">Total Value Locked comparison of Incentivized protocol & Non-Incentivized protocol
+
+          </h2>
+          <p class="description">
+            <i>
+              The line graph demonstrates the effect of the incentive program on the total value locked (TVL) for both incentivized protocols—GMX, MUX Protocol, and Vertex—and non-incentivized protocols, including Apollox as Apx Finance, HMX, and Vela Exchange. To provide a clearer visualization of trends, a 7-day moving average of TVL has been applied.
+            </i></p>
+          </div>
+          <div class="one-graphs-containers">
+            
+            <iframe 
+            src="https://stip-perpetual-tvl.netlify.app/"
+            title="Changes in ARB/User ratio over time "
+            ></iframe>
+          </div>
+        </div>
+    </div>
+    <div class="graph">
+      <div class="graph-item">
+        <div class="title-description-container">
+          
+          <h2 class="title">Monthly Active Users(MAU) comparison of Incentivized protocol & Non-Incentivized protocol
+
+          </h2>
+          <p class="description">
+            <i>
+              The bar chart illustrates the impact of the incentive program on Monthly Active Users (MAU) across both incentivized protocols—GMX, MUX Protocol, and Vertex—and non-incentivized protocols like Apollox, HMX, and Vela Exchange, using a 30-day moving average of MAU for a more consistent view of user activity trends.
+            </i></p>
+          </div>
+          <div class="two-graphs-containers">
+
+            <iframe
+            src="https://stip-perpetuals-mau-incentive.netlify.app/"
+            title="Changes in ARB/User ratio over time "
+            ></iframe>
+            <iframe
+            src="https://stip-perpetuals-mau-non-incentive.netlify.app/"
+            title="Changes in ARB/User ratio over time "
+            ></iframe>
+          </div>
+        </div>
+        <div class="Single-graph-container" style="width: 100%;">
+          <div class="graph-item">
+            <div class="title-description-container">
+              
+              <h2 class="title">Protocol’s Fees
+                Comparison of Incentivized protocol & Non-Incentivized protocol              
+  
+              </h2>
+              <p class="description">
+                <i>
+                  The line graph showcases the influence of the incentive program on protocol fees for both incentivized protocols— GMX, MUX Protocol, and Vertex  and non-incentivized protocols like HMX, using a 7-day moving average of fees to provide a smoother view of the trends and changes over time.
+                </i></p>
+              </div>
+              <div class="one-graphs-containers">
+                
+                <iframe 
+                src="https://stip-perpetuals-protocols-fees.netlify.app/"
+                title="Changes in ARB/User ratio over time "
+                ></iframe>
+              </div>
+            </div>
+        </div>
+        <div class="Single-graph-container" style="width: 100%;">
+          <div class="graph-items" >
+            <div class="title-description-container">
+              
+              <h2 class="title" >
+                User Migration Rate of
+                Non-incentivized protocol to Incentivized protocol
+                
+              </h2>
+              <p class="description">
+                <i>
+                  This radial chart depicts the migration rates of users from non-incentive protocols to recipient protocols during the incentive phase, emphasizing the effectiveness of GMX, MUX Protocol, and Vertex in attracting users. It represents the users who initially interacted with non-incentive protocols (HMX, Vela Exchange, and Apollox) during the pre-incentive period and later transitioned to these recipient protocols after the introduction of incentives.
+
+                </i></p>
+              </div>
+              <div class="one-graphs-container" >
+                
+                <iframe 
+                src="https://stip-user-migration-rate-perpetual.netlify.app/"
+                title="Changes in ARB/User ratio over time "
+                ></iframe>
+              </div>
+            </div>
+        </div>
+    <div class="titleheader" style="text-align: center; font-size: 25px; font-weight: 800; margin: 5px 0px 5px 0px; width: 100%;">Bridge</div>
+    <div class="Single-graph-container" style="width: 100%;">
+      <div class="graph-items" >
+        <div class="title-description-container">
+          
+          <h2 class="title" >
+            Transaction Count
+            Comparison of Incentivized protocol & Non-Incentivized protocol
+            
+             
+            
+          </h2>
+          <p class="description">
+            <i>
+              The radar chart illustrates the transaction count trends across four protocols—Synapse, tBTC, Wormhole, and XY Finance—throughout three distinct phases: the Pre-Incentive phase (Jun 2023 - Oct 2023), the Active Incentive phase (Nov 2023 - Mar 2024), and the Post-Incentive phase (Apr 2024 - Aug 2024).
+
+            </i></p>
+          </div>
+          <div class="one-graphs-container" >
+            
+            <iframe 
+            src="https://stip-bridge-tc.netlify.app/"
+            title="Changes in ARB/User ratio over time "
+            ></iframe>
+          </div>
+        </div>
+    </div>
+    <div class="Single-graph-container" style="width: 100%;">
+      <div class="graph-items" >
+        <div class="title-description-container">
+          
+          <h2 class="title" >
+           
+User Retention Rate
+Comparison of Incentivized protocol & Non-Incentivized protocol
+
+            
+          </h2>
+          <p class="description">
+            <i>
+              The bar graph compares the user retention rates of four protocols—xy_finance, wormhole, tBTC, and synapse—between the pre-incentive phase and the active incentive phase. The x-axis represents the user retention rate in percentage, and the y-axis lists the protocols. 
+            </i></p>
+          </div>
+          <div class="one-graphs-container" >
+            
+            <iframe 
+            src="https://stip-bridge-urr.netlify.app/"
+
+            title="Changes in ARB/User ratio over time "
+            ></iframe>
+          </div>
+        </div>
+    </div>
+    
+    <div class="Single-graph-container" style="width: 100%;">
+      <div class="graph-item">
+        <div class="title-description-container">
+          
+          <h2 class="title">Total Value Locked comparison of Incentivized protocol & Non-Incentivized protocol
+
+          </h2>
+          <p class="description">
+            <i>
+              The graph shows the Total Value Locked (TVL) comparison between the incentivized protocol Synapse and the non-incentivized protocol Xy Finance across three phases: Before Incentive, During Incentive, and After Incentive.
+            </i></p>
+          </div>
+          <div class="one-graphs-containers">
+            
+            <iframe 
+            src="https://stip-bridge-tvl.netlify.app/"
+            title="Changes in ARB/User ratio over time "
+            ></iframe>
+          </div>
+        </div>
+    </div>
+    <div class="titleheader" style="text-align: center; font-size: 25px; font-weight: 800; margin: 5px 0px 5px 0px; width: 100%;">Correlational Coefficient Analysis</div>
+    <div class="title-description-container">
+              
+      <h2 class="title" >
+        Correlational Coefficient Analysis Method
+        
+      </h2>
+      <p class="description">
+        <i>
+          This analysis calculates the Pearson correlation coefficient to assess the relationship between Daily Active Users (DAU) and Total Value Locked (TVL) for each protocol, distinguishing between incentivized and non-incentivized protocols. The coefficient (r) ranges from -1 to 1, indicating:
+         <li>
+
+           r = 1: Perfect positive correlation
+         </li>
+         <li>
+
+           r = -1: Perfect negative correlation
+          </li>
+          <li>
+
+            r = 0: No correlation
+          </li>
+          <p>
+
+            <b>
+              
+              Expected Outcomes
+            </b>
+          </p>
+        <li>
+
+          Negative Correlation: Indicates that increased DAU or TC may not lead to higher TVL, possibly due to withdrawals or other factors.
+        </li>  
+        <li>
+
+          Weak/No Correlation: Implies DAU or TC and TVL are not linearly related, highlighting other influencing factors. 
+        </li>
+          <li>
+
+            Positive Correlation: Suggests increased user activity drives higher TVL.
+          </li>
+        </i></p>
+      </div>
+    <div class="graph">
+      <div class="graph-item">
+        <div style="display: flex; gap: 10px; width: 100%;">
+
+          <div class="title-description-container" style="width: 50%;">
+            
+            <h2 class="title">Decentralized Exchange(DEX)
+            </h2>
+            <p class="description">
+              <i>
+                Correlation Coefficient relation between Daily Active Users(DAU) and Total Value Locked(TVL) across Protocols in DEX
+              </i></p>
+            </div>
+            <div class="title-description-container" style="width: 50%;">
+              
+              <h2 class="title">
+                Yield
+
+              </h2>
+              <p class="description">
+                <i>
+                Correlation Coefficient relation between Total Value Locked(TVL) and Transaction count(TC) across Protocols in Yield
+
+                </i></p>
+              </div>
+            </div>
+          <div class="two-graphs-containers">
+
+            <iframe
+            src="https://stip-correlation-analysis-dex.netlify.app/"
+            title="Changes in ARB/User ratio over time "
+            ></iframe>
+            <iframe
+            src="https://stip-correlation-analysis-yield.netlify.app/"
+            title="Changes in ARB/User ratio over time "
+            ></iframe>
+          </div>
+        </div>
+    </div>
+    <div class="graph">
+      <div class="graph-item">
+        <div style="display: flex; gap: 10px; width: 100%;">
+
+          <div class="title-description-container" style="width: 50%;">
+            
+            <h2 class="title">Perpetuals
+            </h2>
+            <p class="description">
+              <i>
+                Correlation Coefficient relation between Daily Active Users(DAU) and Total Value Locked(TVL) across Protocols in Perpetuals
+              </i></p>
+            </div>
+            <div class="title-description-container" style="width: 50%;">
+              
+              <h2 class="title">
+                Bridge
+
+              </h2>
+              <p class="description">
+                <i>
+                Correlation Coefficient relation between Total Value Locked(TVL) and Transaction Count(TC) across Protocols in Bridge
+
+                </i></p>
+              </div>
+            </div>
+          <div class="two-graphs-containers">
+
+            <iframe
+            src="https://stip-correlation-analysis-perpetual.netlify.app/"
+            title="Changes in ARB/User ratio over time "
+            ></iframe>
+            <iframe
+            src="https://stip-correlation-analysis-bridge.netlify.app/"
+            title="Changes in ARB/User ratio over time "
+            ></iframe>
+          </div>
+        </div>
+    </div>
+    <div class="title-description-container">
+    <div class="titleheader" style="text-align: center; font-size: 25px; font-weight: 800; margin: 5px 0px 5px 0px; width: 100%;">Synthetic Control Analysis </div>
+          
+      <h2 class="title">Synthetic Control Analysis(Daily TVL)
+      </h2>
+      <p class="description">
+        <i>
+          This analysis uses synthetic control methods to assess how incentive programs influence Total Value Locked (TVL) in protocols. Daily TVL data from both incentivized and non-incentivized protocols will be collected across Pre-Incentive, Active Incentive, and Post-Incentive phases. A synthetic control, constructed to mirror the pre-incentive trends of the treated (incentivized) protocol, will serve as a benchmark. By comparing the post-incentive TVL of the real and synthetic protocols, we can measure the incentive program's effectiveness in boosting liquidity.
+        </i></p>
+      </div>
+      <div class="graph">
+        <div class="graph-item">
+          <div class="title-description-container">
+            
+            <h2 class="title">Synthetic Control Analysis of TVL for Decentralized Exchange(DEX)
+  
+            </h2>
+            <p class="description">
+              <i>
+                This graph provides a synthetic control analysis of Total Value Locked (TVL) for Camelot, Ramses Exchange, and Trader Joe across Pre-Incentive, During Incentive, and Post-Incentive phases. By constructing counterfactuals, it highlights how TVL trends might have evolved without incentives, showing the impact and sustainability of these mechanisms on protocol performance.
+              </i></p>
+            </div>
+            <div class="two-graphs-containers" style="display: flex; flex-direction: column;">
+  
+              <iframe
+              src="https://camelot-synthetic-analysis-tvl.netlify.app/"
+              
+              title="Changes in ARB/User ratio over time "
+              >
+            </iframe>
+              <iframe
+              src="https://ramses-exchange-synthetic-analysis-tv.netlify.app/"
+              title="Changes in ARB/User ratio over time "
+              ></iframe>
+            </iframe>
+
+           
+            </div>
+            <iframe
+            src="https://ramses-exchange-synthetic-analysis-tv.netlify.app/"
+            title="Changes in ARB/User ratio over time "
+            ></iframe>
+          </div>
+      </div>
+      <div class="graph">
+        <div class="graph-item">
+          <div class="title-description-container">
+            
+            <h2 class="title">Synthetic Control Analysis of TVL for Yield
+  
+            </h2>
+            <p class="description">
+              <i>
+                This graph provides a synthetic control analysis of Total Value Locked (TVL) for yield protocols like Rodeo and Umami Finance across Pre-Incentive, During Incentive, and Post-Incentive phases. By constructing counterfactuals, the analysis illustrates how TVL trends might have evolved in the absence of incentives, showcasing the true impact and the potential longevity of these mechanisms on protocol growth.
+              </i></p>
+            </div>
+            <div class="two-graphs-containers" style="display: flex; flex-direction: column;">
+  
+              <iframe
+              src="https://rodeo-synthetic-analysis-tvl.netlify.app/"
+              title="Changes in ARB/User ratio over time "
+              >
+            </iframe>
+              <iframe
+              src="https://umami-synthetic-analysis-tvl.netlify.app/"
+              title="Changes in ARB/User ratio over time "
+              ></iframe>
+            </iframe>
+
+           
+            </div>
+          </div>
+      </div>
+      <div class="graph">
+        <div class="graph-item">
+          <div class="title-description-container">
+            
+            <h2 class="title">Synthetic Control Analysis of TVL for Perpetuals
+  
+            </h2>
+            <p class="description">
+              <i>
+                This graph showcases a synthetic control analysis of Total Value Locked (TVL) for perpetuals protocols such as GMX, MUX Protocol, and Vertex across the Pre-Incentive, During Incentive, and Post-Incentive phases. By creating counterfactual scenarios, this analysis demonstrates how TVL trajectories might have developed without the presence of incentives. This method reveals the genuine influence of incentive programs on TVL changes and assesses their long-term effectiveness in sustaining protocol performance.
+
+
+              </i></p>
+            </div>
+            <div class="two-graphs-containers" style="display: flex; flex-direction: column;">
+  
+              <iframe
+              src="https://gmx-synthetic-analysis-tvl.netlify.app/"
+              title="Changes in ARB/User ratio over time "
+              >
+            </iframe>
+              <iframe
+              src="https://mux-synethic-analysis-tvl.netlify.app/"
+              title="Changes in ARB/User ratio over time "
+              ></iframe>
+            </iframe>
+            </div>
+            <iframe
+            src="https://vertex-synthetic-analysis-tvl.netlify.app/"
+            title="Changes in ARB/User ratio over time "
+            ></iframe>
+          </div>
+      </div>
+      <div class="graph">
+        <div class="graph-item">
+          <div class="title-description-container">
+            
+            <h2 class="title">Synthetic Control Analysis of TVL for Bridge
+  
+            </h2>
+            <p class="description">
+              <i>
+                This graph presents a synthetic control analysis of Total Value Locked (TVL) for the bridge protocol Synapse, observed through the Pre-Incentive, During Incentive, and Post-Incentive stages. By generating counterfactuals, this analysis helps illustrate how TVL trends would have unfolded without incentive interventions. This approach highlights the real impact of these strategies on TVL growth and evaluates their capacity to sustain gains over time.
+
+              </i></p>
+            </div>
+            <div class="two-graphs-containers">
+  
+              <iframe
+              src="https://synapse-synthetic-analysis-tvl.netlify.app/"
+              title="Changes in ARB/User ratio over time "
+              >
+            </iframe>
+           
+            </div>
+           
+          </div>
+      </div>
+  </body>
+</html>
